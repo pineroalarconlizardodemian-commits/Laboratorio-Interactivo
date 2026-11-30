@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="12dp">
+
+    <!-- Aviso rojo encima de toda la tabla periódica cuando la mezcla es inexistente -->
+    <TextView
+        android:id="@+id/tvErrorBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Error: la mezcla de átomos que quieres hacer formarían una molécula inexistente, es imposible tanto en la vida real como en la aplicación."
+        android:textColor="@color/error_red"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Casilla numérica central superior (aparece al seleccionar 2+ veces o cambiar de átomo) -->
+    <EditText
+        android:id="@+id/etAtomCount"
+        android:layout_width="140dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:hint="Cantidad"
+        android:inputType="number"
+        android:maxLength="6"
+        android:visibility="gone"
+        app:layout_constraintEnd_toStartOf="@+id/btnMix"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvErrorBanner" />
+
+    <!-- Botón Mezclar en la esquina superior derecha -->
+    <Button
+        android:id="@+id/btnMix"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mezclar"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvErrorBanner" />
+
+    <!-- Cuadrícula de los 118 elementos de la tabla periódica -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvPeriodicTable"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etAtomCount" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
