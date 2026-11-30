@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<periodic_table count="118">
+    <element number="1" symbol="H" name="Hidrógeno" mass="1.008" category="no_metal" />
+    <element number="2" symbol="He" name="Helio" mass="4.0026" category="gas_noble" />
+    ...
+    <element number="8" symbol="O" name="Oxígeno" mass="15.999" category="no_metal" />
+    ...
+    <element number="118" symbol="Og" name="Oganesón" mass="294" category="gas_noble" />
+</periodic_table>
